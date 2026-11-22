@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "synthetic-engineering-v1",
+  "frozen_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "freeze_policy": "freeze before any split execution; never tune on test",
+  "evaluation_scope": "synthetic engineering checks; no real model performance or optimization gains",
+  "gold_separation": "input materialized into documents/config only; gold retained by independent scorer",
+  "source_types": [
+    "authored_synthetic_documents",
+    "authored_synthetic_repository_configs"
+  ],
+  "natural_fault_cases": 0,
+  "files": {
+    "dev/cases.json": {
+      "sha256": "62870f18721bce84e0472444369ca2f2477ad60af56abe5ce76a211070ca2f22",
+      "case_count": 5
+    },
+    "test/cases.json": {
+      "sha256": "f9250e002b744430950b8f541e091f3f8ec84d3c0cdf2227eab9a11297507dde",
+      "case_count": 5
+    }
+  },
+  "coverage": [
+    "explicit condition extraction",
+    "source-line literal consistency",
+    "known configuration differences and normal false positives",
+    "unknown and conflicting conditions",
+    "real builtin lexical execution",
+    "injected wrong data path",
+    "citation reference integrity (not semantic support)"
+  ],
+  "not_measured": [
+    "semantic entailment or scientific method understanding",
+    "ordinary Agent / document RAG model baselines",
+    "real LLM / Embedding quality and cost",
+    "optimization improvements",
+    "automatic repair quality"
+  ],
+  "holdout_policy": "Development split may be used during implementation. Test execution is reserved for the final frozen implementation; preserve its result and do not tune from it."
+}

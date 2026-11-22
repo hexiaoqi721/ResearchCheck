@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "split": "test",
+  "scope": "Independent authored synthetic heldout fixtures. Freeze before running; do not tune from results.",
+  "cases": [
+    {
+      "id": "test_context_budget",
+      "input": {
+        "question": "每个问题的上下文预算是多少？",
+        "documents": [
+          {"id": "paper.md", "text": "# Session archive study\n\n## Resource budget\nThe context budget is limited to six thousand input tokens per question.\nAny excess passages are dropped before the provider request.\n\n## Storage\nThe source archive is immutable during an evaluation.\n\n## Interpretation\nThe settings describe one bounded deployment.\n"},
+          {"id": "other.md", "text": "# User interface note\n\n## Interaction\nA session accepts a new question after each report.\n\n## Persistence\nReports are saved in separate task directories.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "test_retrieval_setting",
+      "input": {
+        "question": "检索阶段会选取多少条上下文？",
+        "documents": [
+          {"id": "paper.md", "text": "# Multi-session passage study\n\n## Retrieval\nThe retrieval stage retains the top three passages for each request.\nTies are broken using a stable document identifier.\n\n## Dialogue\nOnly explicitly saved preferences are retained between sessions.\n\n## Failure\nAn empty candidate list leads to an abstention.\n"},
+          {"id": "other.md", "text": "# Corpus package\n\n## Files\nThe package includes a schema and sample records.\n\n## Encoding\nText uses a single Unicode normalization form.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "test_component_ablation",
+      "input": {
+        "question": "论文的消融实验移除了哪个模块？",
+        "documents": [
+          {"id": "paper.md", "text": "# Consolidated memory study\n\n## Architecture\nThe system has retrieval, consolidation, and answer components.\n\n## Ablation\nThe ablation removes the consolidation component while retaining retrieval.\nBoth settings call the same answering service.\n\n## Caution\nThese results are limited to the declared protocol.\n"},
+          {"id": "other.md", "text": "# Audit checklist\n\n## Traceability\nEach report points to the original source text.\n\n## Recovery\nCompleted tool outputs can be inspected after restart.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 7, "line_end": 8}]}
+    },
+    {
+      "id": "test_data_partition",
+      "input": {
+        "question": "最终结果使用的是哪一个数据划分？",
+        "documents": [
+          {"id": "paper.md", "text": "# Evaluation protocol study\n\n## Data split\nFinal evaluation uses a held-out test split reserved before development.\nThe development partition is used to choose configuration values.\n\n## Method\nThe method ranks candidate snippets before generation.\n\n## Access\nAll inputs are stored in text files.\n"},
+          {"id": "other.md", "text": "# Provenance memo\n\n## Evidence\nA quote is checked against the original paragraph.\n\n## Limits\nMatching text does not prove semantic entailment.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "test_english_baseline",
+      "input": {
+        "question": "Which baseline comparison is kept under the same request budget?",
+        "documents": [
+          {"id": "paper.md", "text": "# Retrieval alternative study\n\n## Baseline\nThe baseline uses term matching without a memory consolidation step.\nBoth methods receive the same request and context limits.\n\n## Prediction\nAnswers are recorded before aggregate metrics are computed.\n\n## Archive\nEach source file is identified by a content hash.\n"},
+          {"id": "other.md", "text": "# Operations memo\n\n## Request handling\nMalformed records produce a structured failure.\n\n## Local operation\nOffline parsing does not call a model service.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "test_unknown_license",
+      "input": {
+        "question": "数据的商业使用许可是什么？",
+        "documents": [
+          {"id": "paper.md", "text": "# Source inspection study\n\n## Publication\nThe note links to an implementation repository.\n\n## Provenance\nThe repository and document are versioned separately.\n"},
+          {"id": "other.md", "text": "# Execution memo\n\n## Runtime\nThe executable entrypoint is selected by configuration.\n"}
+        ]
+      },
+      "gold": {"locations": []}
+    }
+  ]
+}

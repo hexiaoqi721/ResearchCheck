@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "split": "dev",
+  "scope": "Authored synthetic bilingual evidence-location engineering fixtures, not real-paper or model-quality evidence.",
+  "cases": [
+    {
+      "id": "dev_dataset_selection",
+      "input": {
+        "question": "这篇方法在哪些数据集上做了实验？",
+        "documents": [
+          {"id": "paper.md", "text": "# Archive routing note\n\n## Method\nA router chooses one archive shard before ranking passages.\n\n## Evaluation\nThe dataset consists of RiverQA and FieldQA collections.\nBoth collections retain their published train and development splits.\n\n## Limitations\nExperiments cover English factual questions only.\n"},
+          {"id": "other.md", "text": "# Related archive note\n\n## Deployment\nThe archive requires a stable file path and a read-only index.\n\n## Motivation\nResearchers need to inspect individual source passages.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 7, "line_end": 8}]}
+    },
+    {
+      "id": "dev_metric_definition",
+      "input": {
+        "question": "作者采用哪些评测指标？",
+        "documents": [
+          {"id": "paper.md", "text": "# Passage selection note\n\n## Algorithm\nCandidates are sorted using term overlap scores.\n\n## Metrics\nThe evaluation metric is macro recall at five passages.\nScores are computed per question before averaging.\n\n## Training\nNo parameters are fitted in this configuration.\n"},
+          {"id": "other.md", "text": "# Infrastructure appendix\n\n## Storage\nDocuments are written as UTF-8 text.\n\n## Logging\nEach invocation appends a timestamp and an exit code.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 7, "line_end": 8}]}
+    },
+    {
+      "id": "dev_model_identity",
+      "input": {
+        "question": "论文使用的模型是什么？",
+        "documents": [
+          {"id": "paper.md", "text": "# Context filtering note\n\n## Backbone\nThe model is an externally hosted instruction-tuned language service.\nThe requested checkpoint identifier is atlas-small-2025.\n\n## Corpus\nPassages are collected from public technical manuals.\n\n## Discussion\nChanges in provider behavior may affect reproducibility.\n"},
+          {"id": "other.md", "text": "# Implementation appendix\n\n## Entrypoint\nThe runner accepts a configuration filename.\n\n## Dependencies\nOnly the standard library is required for parsing.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "dev_randomness_control",
+      "input": {
+        "question": "实验如何设置随机种子？",
+        "documents": [
+          {"id": "paper.md", "text": "# Bounded retrieval note\n\n## Protocol\nThe random seed is fixed to thirteen for question subsampling.\nA second seeded shuffle is not performed.\n\n## Index\nThe retriever indexes paragraphs in their original order.\n\n## Inputs\nEvery record contains an identifier and a question.\n"},
+          {"id": "other.md", "text": "# Reproducibility commentary\n\n## Resource policy\nExecutions stop at the configured deadline.\n\n## Access\nThe provider is called through a remote interface.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "dev_english_prompt",
+      "input": {
+        "question": "What prompt instructions are sent to the answering component?",
+        "documents": [
+          {"id": "paper.md", "text": "# Citation assistant note\n\n## Prompt\nThe prompt asks the assistant to answer only from the supplied passages.\nIt must report unknown when evidence is insufficient.\n\n## Retrieval\nThe first stage collects candidate passages.\n\n## Output\nThe response includes a short explanation and source locations.\n"},
+          {"id": "other.md", "text": "# System requirements\n\n## Installation\nCreate a separate environment before running scripts.\n\n## Cleanup\nTemporary files are removed after successful execution.\n"}
+        ]
+      },
+      "gold": {"locations": [{"document": "paper.md", "line_start": 4, "line_end": 5}]}
+    },
+    {
+      "id": "dev_unknown_accelerator",
+      "input": {
+        "question": "实验使用的加速卡具体型号是什么？",
+        "documents": [
+          {"id": "paper.md", "text": "# Hosted retrieval demonstration\n\n## Scope\nThis short note describes remote calls and local file parsing.\n\n## Reproducibility\nThe service implementation is outside the authors' control.\n"},
+          {"id": "other.md", "text": "# Data note\n\n## Records\nEach item stores a question and supporting passage identifiers.\n"}
+        ]
+      },
+      "gold": {"locations": []}
+    }
+  ]
+}

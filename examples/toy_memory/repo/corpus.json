@@ -1,0 +1,6 @@
+[
+  {"id": "d1", "text": "memory stores project preference alpha"},
+  {"id": "d2", "text": "memory stores project preference beta"},
+  {"id": "d3", "text": "retrieval uses a budget of passages"},
+  {"id": "d4", "text": "evaluation reports recall with exact document ids"}
+]

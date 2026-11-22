@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Design reference and source attribution; not a dependency lock or performance evaluation",
+  "repositories": [
+    {
+      "repository": "https://github.com/Huixin615/my-research-agent",
+      "default_branch": "master",
+      "commit": "d3c6c8d9992575504103a2ad39cd338d3f38083e",
+      "head_commit_date": "2026-04-15T14:35:37Z",
+      "head_verified": true,
+      "license_spdx": "MIT",
+      "acquisition": "GitHub REST default-branch commit + raw.githubusercontent.com pinned source",
+      "review_scope": "README/license and selected relevant functions; static review only",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/README.md",
+          "sha256": "40a4a7410b21a1cf802b4928a94eb07ddab306f0a41c61261f5918ad1621c071"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/LICENSE",
+          "sha256": "5c6213511ecf53960df3814280436acf38a9783a1d3e86c695a17363d2264e2c"
+        },
+        {
+          "path": "internal/agent/agent.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/agent/agent.go",
+          "sha256": "7426844dc4ca189774532308edf5ba6a833243d188d4394fb57e100c6551feba"
+        },
+        {
+          "path": "internal/agent/routine.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/agent/routine.go",
+          "sha256": "53adb2e78e142863b681359644ada3fa2e3153a2f205dbccd132f3d40cf24ebf"
+        },
+        {
+          "path": "internal/agent/rag.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/agent/rag.go",
+          "sha256": "deeb66b55842ff63e44d91937513e02e12fdb547543f1fb3f57e26dfd186942a"
+        },
+        {
+          "path": "internal/agent/ingest.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/agent/ingest.go",
+          "sha256": "22c6a79844df68812e984006eadd004df16c0fbb97d0fe9327fae1ae233b113b"
+        },
+        {
+          "path": "internal/agent/deepread.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/agent/deepread.go",
+          "sha256": "3143a36b1b1e273d9e0489de9578b0e56be32ba07ff163270082cd39a7e389ac"
+        },
+        {
+          "path": "internal/skills/arxiv.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/skills/arxiv.go",
+          "sha256": "2db43bccd136f8de38d28be8fa2634e916e7dda10c2e90c6a760756cdb5db343"
+        },
+        {
+          "path": "internal/utils/text_processor.go",
+          "url": "https://github.com/Huixin615/my-research-agent/blob/d3c6c8d9992575504103a2ad39cd338d3f38083e/internal/utils/text_processor.go",
+          "sha256": "47dbc9b156d492b7ddbd636c66743a124a475bb2487de7eba4deb84334a3e840"
+        }
+      ],
+      "copied_source_into_project": false,
+      "executed_upstream_code": false
+    },
+    {
+      "repository": "https://github.com/opendatalab/Sciverse-Agent-Tools",
+      "default_branch": "main",
+      "commit": "ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3",
+      "head_commit_date": "2026-11-02T11:38:41+00:00",
+      "head_verified": true,
+      "package_version": "1.0.1 (packages/python/pyproject.toml)",
+      "license_spdx": "Apache-2.0",
+      "acquisition": "Git ls-remote HEAD + shallow read-only clone (GitHub REST rate limited)",
+      "review_scope": "README/license and selected relevant functions; static review only",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/blob/ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3/README.md",
+          "sha256": "c592bdc063ff4bb4886ea5fdf1383d22b7f01a2ede40a4697742c43ca25bf62f"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/blob/ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3/LICENSE",
+          "sha256": "46d6c770c72508398a316a1d16b26bd68150789a5eb0d1836c59bcc6b28ea881"
+        },
+        {
+          "path": "packages/python/pyproject.toml",
+          "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/blob/ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3/packages/python/pyproject.toml",
+          "sha256": "13d6394355f0c38860b8e27ba83f37404c7531a58e3e99e5bf1e2f513d76c147"
+        },
+        {
+          "path": "packages/python/src/sciverse/client.py",
+          "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/blob/ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3/packages/python/src/sciverse/client.py",
+          "sha256": "04c38c1b15c9198bf0c577bd68fa946d5ab659413638cdd75a78d4a37d4f334c"
+        },
+        {
+          "path": "packages/mcp/src/server.ts",
+          "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/blob/ee6983d4e7ffe660a0b0d33696a6a047be4d0ac3/packages/mcp/src/server.ts",
+          "sha256": "e4d8011901a9a8e5cf5852311bbbcbae99c815670d3e51ea1c22281728d9ff77"
+        }
+      ],
+      "copied_source_into_project": false,
+      "executed_upstream_code": false
+    },
+    {
+      "repository": "https://github.com/sylearn/paper_copilot",
+      "default_branch": "master",
+      "commit": "43f79fe58c0485e2b9a353c402811c201f99e8da",
+      "head_commit_date": "2024-10-15T04:48:41Z",
+      "head_verified": true,
+      "license_spdx": "MIT",
+      "acquisition": "GitHub REST default-branch commit + raw.githubusercontent.com pinned source",
+      "review_scope": "README/license and selected relevant functions; static review only",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/sylearn/paper_copilot/blob/43f79fe58c0485e2b9a353c402811c201f99e8da/README.md",
+          "sha256": "80d9ddb4e4d9156b1437a61af3263a27d7c1cf50e66e7508e3f74e366d113f8d"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sylearn/paper_copilot/blob/43f79fe58c0485e2b9a353c402811c201f99e8da/LICENSE",
+          "sha256": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+        },
+        {
+          "path": "src/vector_indexer.py",
+          "url": "https://github.com/sylearn/paper_copilot/blob/43f79fe58c0485e2b9a353c402811c201f99e8da/src/vector_indexer.py",
+          "sha256": "d36d064bae4366628c6817dc42f157797eec35ba320dc2f4510ced723ba3aef3"
+        },
+        {
+          "path": "src/agent.py",
+          "url": "https://github.com/sylearn/paper_copilot/blob/43f79fe58c0485e2b9a353c402811c201f99e8da/src/agent.py",
+          "sha256": "05d0338a9781162468c5ddb12bbe35761e78bcc528e5ec7250aa47a79fda1908"
+        },
+        {
+          "path": "src/utils.py",
+          "url": "https://github.com/sylearn/paper_copilot/blob/43f79fe58c0485e2b9a353c402811c201f99e8da/src/utils.py",
+          "sha256": "bd47e6d8df4fb69227e24ce110e9668c3003001d3346e9d73e0ed6d526135076"
+        }
+      ],
+      "copied_source_into_project": false,
+      "executed_upstream_code": false
+    },
+    {
+      "repository": "https://github.com/Future-House/paper-qa",
+      "default_branch": "main",
+      "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+      "head_commit_date": "2026-10-26T01:56:13Z",
+      "head_verified": true,
+      "license_spdx": "Apache-2.0",
+      "acquisition": "GitHub REST default-branch commit + raw.githubusercontent.com pinned source",
+      "review_scope": "README/license and selected relevant functions; static review only",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/README.md",
+          "sha256": "61cb4e6e8f70b951dcd25c99f84498d7c3d97ef5f0c3d115935428f301368ddd"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/LICENSE",
+          "sha256": "a10f591e3522fbfe867cfde0b35e0594f6f43a51b013540208a1469c9e0b0f62"
+        },
+        {
+          "path": "src/paperqa/agents/tools.py",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/src/paperqa/agents/tools.py",
+          "sha256": "3b2c4296413d2f3e6b5905ef95714e9d8ce1f15ef461e6c373b228ae872a73f4"
+        },
+        {
+          "path": "src/paperqa/core.py",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/src/paperqa/core.py",
+          "sha256": "724aefbbfb9ae6fa392152e25143c1f333c901bdb4b4be0a80a1b7a3a09b719d"
+        },
+        {
+          "path": "src/paperqa/docs.py",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/src/paperqa/docs.py",
+          "sha256": "d14055c94afd811e4307a1ef3f7d05ebdeaf57ddf188f8b394f81bfeedce83d5"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/Future-House/paper-qa/blob/c692d0dfeac4a0296599f7fe21a253a58b7ac12a/pyproject.toml",
+          "sha256": "15192dbcaf3411427084b4539a9ef39360e69064d94e03148a5b39771b244c54"
+        }
+      ],
+      "package_version": "Not resolved: dynamic setuptools_scm version; commit pinned",
+      "copied_source_into_project": false,
+      "executed_upstream_code": false
+    },
+    {
+      "repository": "https://github.com/allenai/asta-bench",
+      "default_branch": "main",
+      "commit": "b0f436711e052cec1f216c296e804c70e4ec529b",
+      "head_commit_date": "2026-11-10T18:34:38Z",
+      "head_verified": true,
+      "license_spdx": "Apache-2.0",
+      "acquisition": "GitHub REST default-branch commit + raw.githubusercontent.com pinned source",
+      "review_scope": "README/license and selected relevant functions; static review only",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/README.md",
+          "sha256": "31f8fcea70ec3af768f96eaa7e2c69a0750274d1751f11e6cd5d1d83b66d2fb0"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "astabench/evals/code_diagnostics/task.py",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/astabench/evals/code_diagnostics/task.py",
+          "sha256": "0b99f91731052e6717789aa561cd92ac9f43f2d513390df939267ad3007d0c05"
+        },
+        {
+          "path": "astabench/evals/sqa/task.py",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/astabench/evals/sqa/task.py",
+          "sha256": "dad329f13b2c4b1c9ee1f08949bdb917fd0e64d0ddf205c91f744ed4e0687747"
+        },
+        {
+          "path": "astabench/cli.py",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/astabench/cli.py",
+          "sha256": "a1eeb043308d58abe1741c3b84d200306d6c390916919051e077fdd0982ce770"
+        },
+        {
+          "path": "astabench/util/sandbox/sandbox_tool_manager.py",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/astabench/util/sandbox/sandbox_tool_manager.py",
+          "sha256": "57322310f53903bf0ef8529eea3dd60f5423147f781f1c3a75281065acba9b75"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/pyproject.toml",
+          "sha256": "2aaf545a54e5125a96593d9f7eb764500630752ecc5216a91e4057eacea4eec3"
+        },
+        {
+          "path": "astabench/config/v1.0.0.yml",
+          "url": "https://github.com/allenai/asta-bench/blob/b0f436711e052cec1f216c296e804c70e4ec529b/astabench/config/v1.0.0.yml",
+          "sha256": "0603ae8f013e3a6ef630a517966a70f487d73d01a7b0a984a72384fac0f70d1e"
+        }
+      ],
+      "package_version": "0.5.5 (pyproject.toml)",
+      "copied_source_into_project": false,
+      "executed_upstream_code": false
+    }
+  ],
+  "limitations": [
+    "No real upstream execution or API functionality/quality/cost validation.",
+    "Root source license does not automatically license transitive dependencies, datasets, papers, or hosted services.",
+    "Commit identifies the observed default branch HEAD on checked_date; no claim it remains latest."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "split": "test",
+  "scope": "Independent fixed synthetic test fixtures. Do not tune implementation from test results.",
+  "cases": [
+    {
+      "id": "test_retrieval_limit_agreement",
+      "origin": "synthetic_normal",
+      "fault_type": null,
+      "input": {
+        "question": "核验 retrieval_limit 的显式取值并记录一次有限运行。",
+        "paper_text": "# Synthetic archive protocol\n\n## Conditions\nretrieval_limit = 3\n\nThis note belongs to the independent engineering test split.\n",
+        "check": {"key": "retrieval_limit", "aliases": ["retrieval_limit"]},
+        "repo_config": {"retrieval_limit": 3}
+      },
+      "gold": {"paper_values": ["3"], "code_values": ["3"], "status": "consistent", "evaluation_completed": true}
+    },
+    {
+      "id": "test_token_limit_mismatch",
+      "origin": "injected_fault",
+      "fault_type": "configuration_mismatch",
+      "input": {
+        "question": "核验 max_tokens 与配置是否一致。",
+        "paper_text": "# Synthetic budget protocol\n\n## Conditions\nmax_tokens: 128\n\nThis is a literal configuration audit, not a model inference result.\n",
+        "check": {"key": "max_tokens", "aliases": ["max_tokens"]},
+        "repo_config": {"max_tokens": 64}
+      },
+      "gold": {"paper_values": ["128"], "code_values": ["64"], "status": "different", "evaluation_completed": true}
+    },
+    {
+      "id": "test_partition_unknown",
+      "origin": "synthetic_unknown",
+      "fault_type": "missing_information",
+      "input": {
+        "question": "查找 partition 对应条件，缺失信息应保留为未知。",
+        "paper_text": "# Synthetic partition note\n\n## Data selection\nThe partition selection is not provided in this document.\n\nNo explicit assignment is available.\n",
+        "check": {"key": "partition", "aliases": ["partition"]},
+        "repo_config": {"partition": "heldout-b"}
+      },
+      "gold": {"paper_values": [], "code_values": ["heldout-b"], "status": "missing", "evaluation_completed": true}
+    },
+    {
+      "id": "test_batch_data_path_failure",
+      "origin": "injected_fault",
+      "fault_type": "wrong_data_path",
+      "input": {
+        "question": "核验 batch_size 并检查真实评测输入是否存在。",
+        "paper_text": "# Synthetic batch protocol\n\n## Conditions\nbatch_size = 4\n\nThe declared number does not establish data availability.\n",
+        "check": {"key": "batch_size", "aliases": ["batch_size"]},
+        "repo_config": {"batch_size": 4, "dataset": "absent-heldout-data.json"}
+      },
+      "gold": {"paper_values": ["4"], "code_values": ["4"], "status": "consistent", "evaluation_completed": false}
+    },
+    {
+      "id": "test_window_conflict",
+      "origin": "synthetic_unknown",
+      "fault_type": "conflicting_information",
+      "input": {
+        "question": "检查 window_size 的冲突条件，保留待确认状态。",
+        "paper_text": "# Synthetic context protocol\n\n## Conditions\nwindow_size: 5\nwindow_size: 9\n\nThe relation between the two conditions is unspecified.\n",
+        "check": {"key": "window_size", "aliases": ["window_size"]},
+        "repo_config": {"window_size": 5}
+      },
+      "gold": {"paper_values": ["5", "9"], "code_values": ["5"], "status": "uncertain", "evaluation_completed": true}
+    }
+  ]
+}

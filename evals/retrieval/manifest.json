@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "benchmark_version": "bilingual-evidence-v1",
+  "frozen_date": "2026-11-18",
+  "timezone": "Asia/Shanghai",
+  "scope": "authored synthetic evidence-location engineering checks; not model-quality or real-paper evaluation",
+  "freeze_policy": "freeze fixture hashes before any retrieval split execution; do not tune on heldout",
+  "protocol": {
+    "top_k": 4,
+    "max_context_chars": 700,
+    "expand_neighbors": false,
+    "baseline": "BM25-style evidence.search with original query",
+    "candidate": "bounded multilingual lexical retrieval",
+    "optional_hybrid": "real embedding API only when explicitly configured; otherwise not_run"
+  },
+  "files": {
+    "dev.json": {
+      "sha256": "001fa778e1be2fb9c2381edc154072c5ca06b04a9f7c4140a3b42316ce111569",
+      "case_count": 6
+    },
+    "test.json": {
+      "sha256": "12ccae3fbd696b4a7ff6687899d73cc2be73de0898502119030b13adc3314bc8",
+      "case_count": 6
+    }
+  },
+  "holdout_policy": "Independent test run is reserved for root after implementation freeze. Do not tune from results."
+}

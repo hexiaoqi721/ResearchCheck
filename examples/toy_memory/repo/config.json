@@ -1,0 +1,11 @@
+{
+  "corpus": "corpus.json",
+  "dataset": "dataset.json",
+  "top_k": 2,
+  "max_samples": 4,
+  "model": "lexical-overlap-v1",
+  "dataset_name": "synthetic-memory-v1",
+  "split": "dev",
+  "metric": "recall_at_k",
+  "seed": 0
+}

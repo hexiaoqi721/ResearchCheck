@@ -1,0 +1,34 @@
+# Local workspaces contain questions, downloaded papers, reports and absolute paths.
+.researchcheck*/
+.researchcheck-workspace.json
+model-settings.json
+retrieval-settings.json
+workspace-session.json
+
+# Default/example export locations; add custom export directories before publishing.
+/papers/
+/research-reports/
+/manual-test-*/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Credentials and local agent configuration.
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+
+# Python and machine-local files.
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+!.env.example
+build/
+dist/
+.DS_Store

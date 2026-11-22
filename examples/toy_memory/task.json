@@ -1,0 +1,18 @@
+{
+  "question": "比较检索预算与文档中的条件，并使用真实预测产物复算 recall。",
+  "paper": "paper.md",
+  "repo": "repo",
+  "mode": "full",
+  "provider": "offline",
+  "checks": [
+    {"key": "top_k", "aliases": ["top_k"]},
+    {"key": "model", "aliases": ["model"]},
+    {"key": "dataset", "aliases": ["dataset_name", "dataset"]},
+    {"key": "split", "aliases": ["split"]},
+    {"key": "metric", "aliases": ["metric"]},
+    {"key": "seed", "aliases": ["seed"]}
+  ],
+  "budget": {"max_search_rounds": 2, "top_k": 3, "max_context_chars": 16000,
+             "timeout_seconds": 10, "max_api_calls": 0, "max_api_cost_usd": 0},
+  "verification": {"backend": "builtin", "config": "config.json"}
+}

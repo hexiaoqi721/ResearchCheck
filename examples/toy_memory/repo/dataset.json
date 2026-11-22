@@ -1,0 +1,6 @@
+[
+  {"id": "q1", "query": "memory project preference", "relevant_ids": ["d1", "d2"]},
+  {"id": "q2", "query": "retrieval budget passages", "relevant_ids": ["d3"]},
+  {"id": "q3", "query": "evaluation recall document ids", "relevant_ids": ["d4"]},
+  {"id": "q4", "query": "memory stores", "relevant_ids": ["d1", "d2"]}
+]

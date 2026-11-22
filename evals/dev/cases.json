@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "scope": "Synthetic engineering checks. Gold labels are consumed only by the scorer.",
+  "cases": [
+    {
+      "id": "dev_top_k_agreement",
+      "origin": "synthetic_normal",
+      "fault_type": null,
+      "input": {
+        "question": "核验本次配置的 top_k 是否与文档相同。",
+        "paper_text": "# Synthetic retrieval protocol\n\n## Explicit conditions\ntop_k: 2\n\nThis is an authored engineering fixture, not a published paper.\n",
+        "check": {"key": "top_k", "aliases": ["top_k"]},
+        "repo_config": {"top_k": 2}
+      },
+      "gold": {"paper_values": ["2"], "code_values": ["2"], "status": "consistent", "evaluation_completed": true}
+    },
+    {
+      "id": "dev_seed_mismatch",
+      "origin": "injected_fault",
+      "fault_type": "configuration_mismatch",
+      "input": {
+        "question": "核验 random_seed 与代码 seed 的显式取值。",
+        "paper_text": "# Synthetic seeded protocol\n\n## Conditions\nrandom_seed = 19\n\nThe code configuration is the object being checked.\n",
+        "check": {"key": "seed", "aliases": ["seed", "random_seed"]},
+        "repo_config": {"seed": 23}
+      },
+      "gold": {"paper_values": ["19"], "code_values": ["23"], "status": "different", "evaluation_completed": true}
+    },
+    {
+      "id": "dev_model_missing",
+      "origin": "synthetic_unknown",
+      "fault_type": "missing_information",
+      "input": {
+        "question": "查找文档 model 对应的代码配置；未找到时保留未知。",
+        "paper_text": "# Synthetic model note\n\n## Conditions\nmodel: lexical-reader-v1\n\nThe model identifier is stated only in this note.\n",
+        "check": {"key": "model", "aliases": ["model", "model_name"]},
+        "repo_config": {}
+      },
+      "gold": {"paper_values": ["lexical-reader-v1"], "code_values": [], "status": "missing", "evaluation_completed": true}
+    },
+    {
+      "id": "dev_dataset_path_failure",
+      "origin": "injected_fault",
+      "fault_type": "wrong_data_path",
+      "input": {
+        "question": "核验 dataset_name 并运行受限验证，保留真实失败。",
+        "paper_text": "# Synthetic dataset protocol\n\n## Conditions\ndataset_name: memory-dev-a\n\nThe evaluation input may be unavailable.\n",
+        "check": {"key": "dataset_name", "aliases": ["dataset_name"]},
+        "repo_config": {"dataset_name": "memory-dev-a", "dataset": "absent-dev-data.json"}
+      },
+      "gold": {"paper_values": ["memory-dev-a"], "code_values": ["memory-dev-a"], "status": "consistent", "evaluation_completed": false}
+    },
+    {
+      "id": "dev_temperature_conflict",
+      "origin": "synthetic_unknown",
+      "fault_type": "conflicting_information",
+      "input": {
+        "question": "收集 temperature 的多个取值，不能默认选择其中一个。",
+        "paper_text": "# Synthetic ambiguous protocol\n\n## Conditions\ntemperature: 0.2\ntemperature: 0.7\n\nThese values describe different unspecified conditions.\n",
+        "check": {"key": "temperature", "aliases": ["temperature"]},
+        "repo_config": {"temperature": 0.2}
+      },
+      "gold": {"paper_values": ["0.2", "0.7"], "code_values": ["0.2"], "status": "uncertain", "evaluation_completed": true}
+    }
+  ]
+}
