@@ -18,7 +18,7 @@ from .evidence import search
 from .models import digest, now
 from .provider import NoRedirect
 
-RETRIEVER_VERSION = "hybrid-rrf-v1"
+RETRIEVER_VERSION = "hybrid-rrf-v3-jieba"
 DEFAULTS = {"mode": "lexical", "provider": "qwen", "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
             "model": "text-embedding-v4", "dimensions": 1024, "max_calls": 20, "max_input_chars": 60000,
             "timeout_seconds": 30, "batch_size": 10, "max_rounds": 2, "top_k": 6, "expand_neighbors": True}

@@ -293,6 +293,8 @@ python -m researchcheck --help
 
 ## 实现方式
 
+中文关键词检索使用本地 Jieba 搜索模式，并在问题侧过滤少量提问套话和语气词；论文与问题采用兼容分词，保留代码参数、数字和否定词。分词不调用模型 API、不需要 GPU，首次使用会加载词典。分词不是自动翻译，中文查询英文论文仍依赖有限主题扩展或可选 Embedding。规则及边界见 [检索设计](docs/retrieval-design.md)。
+
 ```mermaid
 flowchart TB
     UI[中文持续交互 / CLI] --> T[任务与版本身份]

@@ -188,7 +188,7 @@ class ModelTests(unittest.TestCase):
             with patch('researchcheck.discovery.discover', return_value={'query': 'Synthetic title', 'candidates': [candidate]}), patch(
                     'researchcheck.discovery.acquire', return_value=(paper, candidate)), patch(
                     'urllib.request.OpenerDirector.open', return_value=response(payload)):
-                result = read_title('Synthetic title', store, 'What are the conditions?', model_session=self.session)
+                result = read_title('Synthetic title', store, 'What are the retrieval conditions?', model_session=self.session)
             self.assertEqual(result['answer_status'], 'answered')
             text = Path(result['report']).read_text()
             self.assertIn('A cited interpretation', text)

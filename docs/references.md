@@ -4,6 +4,12 @@
 
 ## 版本快照
 
+### 本地中文分词依赖
+
+2026-11-28 接入 [Jieba](https://github.com/fxsjy/jieba)，固定 PyPI 版本 `0.42.1`，上游声明 MIT 许可（[LICENSE](https://github.com/fxsjy/jieba/blob/master/LICENSE)）。通过包依赖调用其分词 API，不复制上游实现；本项目保留词表与分词规则的边界说明，未整体引入外部停用词表。问题与论文的中文片段使用搜索模式，英文和代码参数由项目规则处理。本次验证本地分词及工程测试，没有声称该依赖提升了真实论文检索指标。
+
+### 原有参考仓库
+
 | 仓库 | 默认分支 / 核实的 commit | 版本信息 | 根许可证 |
 |---|---|---|---|
 | [Huixin615/my-research-agent](https://github.com/Huixin615/my-research-agent) | master / `d3c6c8d9992575504103a2ad39cd338d3f38083e` | Go 工程；未核实发布二进制与此 commit 的对应关系 | MIT |

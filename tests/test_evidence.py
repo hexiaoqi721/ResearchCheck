@@ -5,10 +5,57 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from researchcheck.evidence import expand_context, parse_document, repo_units, search
+from researchcheck.evidence import _query_terms, _terms, expand_context, parse_document, repo_units, search
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_query_stopwords_preserve_technical_constraints(self):
+        self.assertEqual(_query_terms("请问你怎么 agent skill 啊？"), ["agent", "skill"])
+        self.assertEqual(_query_terms("Please how does the agent work?"), ["agent", "work"])
+        terms = _query_terms("不使用检索 是否启用 no not without 0 32 top_k do_sample a b")
+        for term in ("不", "是否", "no", "not", "without", "0", "32", "top_k", "do_sample", "do", "a", "b"):
+            self.assertIn(term, terms)
+        self.assertEqual(_query_terms("检索怎么评测"), ["检索", "评测"])
+
+    def test_jieba_filters_particles_without_cross_word_bigrams(self):
+        self.assertEqual(_query_terms("你怎么理解啊"), ["理解"])
+        terms = _query_terms("请问这篇论文如何更新智能体长期记忆啊？")
+        self.assertIn("智能体", terms)
+        self.assertIn("长期记忆", terms)
+        self.assertNotIn("啊", terms)
+        for noise in ("你怎", "么理", "解啊", "期记"):
+            self.assertNotIn(noise, terms)
+        self.assertIn("长期记忆", _terms("智能体长期记忆"))
+
+    def test_chinese_query_and_document_share_segmentation_and_locations(self):
+        source = self.root / "chinese.md"
+        original = "# 方法\n智能体使用长期记忆。\n# 其他\n这篇论文讨论图像分类。\n"
+        source.write_text(original, encoding="utf-8")
+        units = parse_document(source)["units"]
+        hits = search(units, "请问长期记忆怎么更新啊？")
+        self.assertTrue(hits)
+        self.assertIn("智能体使用长期记忆", hits[0]["text"])
+        loc = hits[0]["locator"]
+        self.assertEqual(hits[0]["text"], "\n".join(original.splitlines()[loc["line_start"] - 1:loc["line_end"]]))
+
+    def test_stopword_only_query_does_not_return_arbitrary_evidence(self):
+        source = self.root / "paper.md"
+        source.write_text("# Method\nPlease explain how the agent works.\n", encoding="utf-8")
+        units = parse_document(source)["units"]
+        self.assertEqual(search(units, "请问你怎么啊？ please the how"), [])
+
+    def test_polite_query_has_same_ranking_and_unchanged_evidence(self):
+        source = self.root / "paper.md"
+        source.write_text("# Noise\nPlease how does the system work?\n"
+                          "# Method\nAgent skill uses retrieval.\n", encoding="utf-8")
+        units = parse_document(source)["units"]
+        expected = search(units, "agent skill")
+        actual = search(units, "请问你怎么 please the agent skill 啊？")
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual), 1)
+        self.assertEqual(actual[0]["text"], units[1]["text"])
+        self.assertIn("Please how does the system work?", units[0]["text"])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

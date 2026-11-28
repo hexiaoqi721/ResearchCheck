@@ -7,6 +7,7 @@ to extracted text on the stated page. PDF extraction is not visual parsing.
 
 import hashlib
 import json
+import logging
 import math
 import os
 import re
@@ -14,9 +15,12 @@ import stat
 import subprocess
 import tempfile
 from collections import Counter
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable, List, Optional
+
+import jieba
 
 
 PARSER_VERSION = "text-v1.0"
@@ -405,17 +409,59 @@ def repo_units(repo: Path) -> dict:
             "truncated": truncated, "index_version": PARSER_VERSION}
 
 
+CHINESE_RETRIEVAL_TERMS = (
+    "智能体", "长期记忆", "检索增强生成", "向量检索", "重排", "提示词", "消融实验",
+)
+
+
+@lru_cache(maxsize=1)
+def _chinese_tokenizer():
+    # A private tokenizer prevents other libraries' user dictionaries changing
+    # retrieval. Its dictionary is bundled with the pinned dependency.
+    jieba.setLogLevel(logging.WARNING)
+    tokenizer = jieba.Tokenizer()
+    for word in CHINESE_RETRIEVAL_TERMS:
+        tokenizer.add_word(word, freq=100000)
+    return tokenizer
+
+
 def _terms(text: str) -> List[str]:
-    """Identifiers + identifier parts and Chinese bigrams (no external tokenizer)."""
+    """Identifiers + identifier parts and local Jieba Chinese search tokens."""
     result = []
     for word in re.findall(r"[a-zA-Z0-9_]+|[\u3400-\u9fff]+", text.lower()):
         if re.search(r"[\u3400-\u9fff]", word):
-            result.extend([word] if len(word) < 2 else
-                          [word[i:i + 2] for i in range(len(word) - 1)])
+            result.extend(_chinese_tokenizer().cut_for_search(word, HMM=False))
         else:
             result.append(word)
             if "_" in word:
                 result.extend(part for part in word.split("_") if part)
+    return result
+
+
+QUERY_STOPWORDS = frozenset({
+    "please", "the", "an", "is", "are", "was", "were", "do", "does", "did",
+    "how", "what", "which",
+    "你", "您", "我", "啊", "呀", "呢", "吗", "吧", "的", "了", "嗯", "呃",
+})
+# Split before Chinese segmentation; never join across removed phrases.
+QUERY_STOP_PHRASES = ("可不可以", "请帮我", "能不能", "麻烦你", "请问", "请你", "帮我", "怎么", "如何")
+_QUERY_STOP_PHRASE_RE = re.compile("|".join(map(re.escape, QUERY_STOP_PHRASES)))
+
+
+def _query_terms(text: str) -> List[str]:
+    """Query-only filtering, preserving negation, numbers and code identifiers.
+
+    Source text and BM25 lengths remain intact. This is not semantic extraction.
+    """
+    result = []
+    for word in re.findall(r"[a-zA-Z0-9_]+|[\u3400-\u9fff]+", text.lower()):
+        if "_" in word:
+            result.extend(_terms(word))
+        elif re.search(r"[\u3400-\u9fff]", word):
+            for part in _QUERY_STOP_PHRASE_RE.split(word):
+                result.extend(term for term in _terms(part) if term not in QUERY_STOPWORDS)
+        elif word not in QUERY_STOPWORDS:
+            result.append(word)
     return result
 
 
@@ -431,7 +477,7 @@ def search(units: Iterable[dict], query: str, limit: int = 4,
         raise ValueError("limit must be an integer in [0, 100]")
     if limit == 0:
         return []
-    query_terms = set(_terms(query))
+    query_terms = set(_query_terms(query))
     if not query_terms:
         return []
     candidates = [unit for unit in units
