@@ -112,6 +112,7 @@ def run_console(store, input_fn=None, output=print, secret_fn=None):
             say('当前位置：阅读 · ' + label)
             console.panel('接下来你可以', ['1  继续追问    2  查看依据    3  查看代码',
                                            '4  保存论文    5  比较论文    6  换一篇',
+                                           '检查代码能不能跑：先分析仓库，再选择受限试跑。',
                                            '也可以直接用中文说出需求；输入“帮助”查看全部操作。'])
 
     def select_candidate(candidates):
@@ -162,6 +163,10 @@ def run_console(store, input_fn=None, output=print, secret_fn=None):
         terminal.show_result(result, store, say, console)
 
     def resolve(text):
+        from .code_ui import route_code
+        code_intent = route_code(text)
+        if code_intent is not None:
+            return code_intent
         if text in ('首页', '主页', '/home'):
             return {'action': 'home'}
         if text in ('工作现场', '当前工作现场'):
@@ -237,6 +242,13 @@ def run_console(store, input_fn=None, output=print, secret_fn=None):
     def execute(intent):
         nonlocal current, label, shortcuts, page, page_rows
         action = intent['action']
+        if action in ('code_check', 'code_env', 'code_history'):
+            from .code_ui import check_menu, environment_menu, history_menu
+            if action == 'code_env':
+                return environment_menu(store, console)
+            if action == 'code_history':
+                return history_menu(store, ask, console)
+            return check_menu(store, ask, console, source=intent.get('source'), paper_task_id=current)
         if action == 'home':
             show_home()
             return
@@ -446,6 +458,7 @@ def run_console(store, input_fn=None, output=print, secret_fn=None):
                                        '我的文献 / 换一篇 / 设置模型 / 常用设置 / 查看状态',
                                        '查看报告 / 设置报告目录 / 导出报告（整理当前任务，不调用模型）',
                                        '订阅论文 / 我的订阅 / 更新订阅 / 论文收件箱 / 读第1篇',
+                                       '检查代码能不能跑 [GitHub地址/本地目录] / 代码检查记录 / 准备代码运行环境',
                                        '原有 /ask /links /download 等命令仍可用；q 或退出结束。'])
 
     def show_home():
@@ -470,7 +483,8 @@ def run_console(store, input_fn=None, output=print, secret_fn=None):
             '1 继续上次阅读    2 查看新论文（本地收件箱）',
             '3 搜索或阅读论文  4 管理订阅  5 设置',
             '直接输入论文标题 / 问题 / 中文操作；首页、返回可回到这里，q / 退出结束。',
-            '首次可说“设置模型”；订阅论文 → 更新订阅 → 论文收件箱。启动不联网或调用模型。'])
+            '首次可说“设置模型”；订阅论文 → 更新订阅 → 论文收件箱。启动不联网或调用模型。',
+            '检查代码能不能跑 GitHub地址 / 本地目录：先分析，按需受限试跑。'])
         if unread:
             say('论文收件箱有 %s 篇未读推荐，输入“论文收件箱”查看。' % unread)
 

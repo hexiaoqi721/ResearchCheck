@@ -17,6 +17,20 @@ def main(argv=None):
     parser.add_argument('--set-workspace', help='设置固定日常工作现场，然后退出；不搬迁或合并旧数据')
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("chat", help="持续交互：输入论文标题与问题，q / Esc / 退出结束")
+    code = commands.add_parser('code-check', help='只读分析GitHub或本地仓库，生成受限试跑计划')
+    code.add_argument('source')
+    code.add_argument('--ref', help='GitHub仓库的完整40位commit SHA')
+    code.add_argument('--paper-task-id', help='关联已读论文任务，不代表自动确认官方归属')
+    code_run = commands.add_parser('code-run', help='在Docker中执行已经保存的代码检查计划')
+    code_run.add_argument('check_id')
+    code_run.add_argument('--plan', type=int, default=1)
+    code_run.add_argument('--timeout', type=int, default=120)
+    code_run.add_argument('--memory', type=int, default=2048)
+    code_run.add_argument('--retry', action='store_true', help='明确重试失败/中断的试跑，保留旧记录')
+    code_report = commands.add_parser('code-report', help='查看已保存的代码检查与报告位置')
+    code_report.add_argument('check_id')
+    code_env = commands.add_parser('code-env', help='检查Docker与受控运行镜像')
+    code_env.add_argument('--prepare', action='store_true', help='显式下载/构建固定CPU依赖镜像')
     subscribe = commands.add_parser('subscribe', help='创建论文主题订阅（只保存配置，不联网）')
     subscribe.add_argument('name')
     subscribe.add_argument('--term', action='append', required=True, help='搜索词，可重复；英文词用于检索英文论文')
@@ -89,6 +103,20 @@ def main(argv=None):
         if args.command in (None, "chat"):
             from .interactive import run_session
             return run_session(store)
+        elif args.command == 'code-check':
+            from .code_check import check_repository
+            result = check_repository(store, args.source, args.ref, args.paper_task_id)
+        elif args.command == 'code-run':
+            from .code_runtime import run_check
+            result = run_check(store, args.check_id, args.plan,
+                               {'timeout_seconds': args.timeout, 'memory_mb': args.memory}, args.retry)
+        elif args.command == 'code-report':
+            from .code_check import get_check
+            result = get_check(store, args.check_id)
+        elif args.command == 'code-env':
+            from .code_runtime import runtime_status, prepare_runtime
+            result = prepare_runtime(store) if args.prepare else runtime_status()
+            result['status'] = 'ready' if result['available'] else 'blocked'
         elif args.command == 'subscribe':
             from .subscriptions import create_subscription
             profile = None
@@ -158,7 +186,7 @@ def main(argv=None):
             store.revise(args.task_id, load_spec(args.spec), args.reason)
             result = {"task_id": args.task_id, "status": "revised", "next": "resume " + args.task_id}
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 2 if isinstance(result, dict) and result.get("status") in ('needs_attention', 'failed', 'partial') else 0
+        return 2 if isinstance(result, dict) and result.get("status") in ('needs_attention', 'failed', 'partial', 'blocked') else 0
     except (ValueError, OSError, KeyError, TypeError) as error:
         print("ResearchCheck: " + str(error), file=sys.stderr)
         return 1

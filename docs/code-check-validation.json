@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-28",
+  "scope": "Real pinned public source inspection, enforced Docker preflight, and limited successful smoke runs; not paper reproduction",
+  "cases": [
+    {
+      "paper": "https://arxiv.org/abs/2407.03618",
+      "repository": "https://github.com/xhluca/bm25s",
+      "commit": "b335013d0172e8c2aabd1399d60146cc51768458",
+      "snapshot_sha256": "9192fa50ab4490fa1689f028e80d96847dcee6b044c5d0ba414ce7341a679ca6",
+      "license_declared": "MIT",
+      "source_files": 88,
+      "omitted_files": 12,
+      "syntax_checked": 78,
+      "syntax_errors": [],
+      "analysis_status": "completed",
+      "selected_plan": {
+        "kind": "bm25s_mini",
+        "label": "BM25S 小型 CPU 检索样例",
+        "argv": [
+          "python",
+          "-B",
+          "/runner/adapters.py",
+          "bm25s_mini"
+        ],
+        "scope": "检查索引与检索接口及结果结构；使用ResearchCheck自建3条语料，不评估论文速度或效果",
+        "basis": "README 的 BM25/tokenize/index/retrieve 接口及 bm25s 包",
+        "contract": {
+          "type": "retrieval_json",
+          "path": "result.json"
+        },
+        "needs": [
+          "numpy",
+          "scipy",
+          "tqdm"
+        ]
+      },
+      "execution_status": "passed",
+      "reason": null,
+      "paper_reproduction_status": "not_verified",
+      "model_calls": 0,
+      "command_succeeded": true,
+      "output_validated": true,
+      "sandbox_verified": true,
+      "runtime": {
+        "python": "3.11.18",
+        "platform": "Linux",
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "pytest": "8.4.2",
+          "jinja2": "3.1.6",
+          "tqdm": "4.67.1",
+          "pydantic": "2.12.5"
+        }
+      },
+      "image_id": "sha256:742d9844412b60249760c5b20e84765c225e77ac20f40c8a9efa254a2e0e67db",
+      "run_id": "d1aa6f35fa94",
+      "observed_result": {
+        "adapter": "bm25s_mini",
+        "corpus_size": 3,
+        "query_count": 1,
+        "retrieved_ids": [
+          [
+            0,
+            2
+          ]
+        ],
+        "scores": [
+          [
+            1.176995038986206,
+            0.0
+          ]
+        ],
+        "scope": "synthetic API smoke only; no paper performance claim"
+      }
+    },
+    {
+      "paper": "https://arxiv.org/abs/2307.03172",
+      "repository": "https://github.com/nelson-liu/lost-in-the-middle",
+      "commit": "29b8a6d042ce29abccee3db1a73171a107d7e6af",
+      "snapshot_sha256": "150daa64bb7d0c94bfc782ac40c23f4c3c56e00ebcbb53bfa81a05724824a9e3",
+      "license_declared": "MIT",
+      "source_files": 25,
+      "omitted_files": 23,
+      "syntax_checked": 14,
+      "syntax_errors": [],
+      "analysis_status": "completed",
+      "selected_plan": {
+        "kind": "pytest",
+        "label": "仓库测试：tests/test_prompting.py",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--maxfail=1",
+          "tests/test_prompting.py"
+        ],
+        "scope": "只运行此测试文件及其夹具；通过不代表完整论文实验正确",
+        "basis": "README 给出的测试入口；tests/test_prompting.py",
+        "contract": {
+          "type": "pytest"
+        },
+        "needs": [
+          "pytest",
+          "其他依赖以实际运行结果为准"
+        ]
+      },
+      "execution_status": "passed",
+      "reason": null,
+      "paper_reproduction_status": "not_verified",
+      "model_calls": 0,
+      "command_succeeded": true,
+      "output_validated": true,
+      "sandbox_verified": true,
+      "runtime": {
+        "python": "3.11.18",
+        "platform": "Linux",
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "pytest": "8.4.2",
+          "jinja2": "3.1.6",
+          "tqdm": "4.67.1",
+          "pydantic": "2.12.5"
+        }
+      },
+      "image_id": "sha256:742d9844412b60249760c5b20e84765c225e77ac20f40c8a9efa254a2e0e67db",
+      "run_id": "efb9dcd4d652",
+      "observed_tests_passed": 7
+    }
+  ],
+  "verification": {
+    "unittest_total": 451,
+    "unittest_passed": 451,
+    "skipped": 0,
+    "real_docker_tests_enabled": true,
+    "confirmed_cached_runs": true,
+    "remaining_named_containers": 0
+  }
+}
